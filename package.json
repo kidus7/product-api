@@ -1,0 +1,12 @@
+{
+    "$schema": "https://json.schemastore.org/package.json",
+    "private": true,
+    "type": "module",
+    "scripts": {
+        "dev:api": "./vendor/bin/sail up -d && echo 'API running on http://localhost:8000'",
+        "down:api": "./vendor/bin/sail down",
+        "dev:all": "concurrently -k -n API,WEB -c auto \". ./vendor/bin/sail up -d && sleep 1 && echo API\" \"npm --prefix client run dev\"",
+        "docs:gen": "./vendor/bin/sail artisan l5-swagger:generate",
+        "docs:clear": "./vendor/bin/sail artisan optimize:clear && ./vendor/bin/sail artisan l5-swagger:generate"
+    }
+}
